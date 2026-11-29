@@ -1,0 +1,18 @@
+{
+  "name": "podcast-rss-show-notes-extractor",
+  "version": "0.1.0",
+  "description": "Extracts podcast episode show notes, audio MP3 links, sponsor links, and guest names from any RSS feed.",
+  "type": "module",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "crawlee": "^3.12.0"
+  }
+}

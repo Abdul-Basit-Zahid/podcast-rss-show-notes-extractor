@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Podcast Episodes & Notes",
+  "properties": {
+    "episodes": {
+      "type": "string",
+      "title": "Episodes & Notes",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

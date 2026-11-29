@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "podcast-rss-show-notes-extractor",
+  "title": "Podcast RSS Show Notes & Links Extractor",
+  "description": "Extracts podcast episode audio MP3 URLs, show notes, timestamps, guest names, and sponsor discount links from any podcast RSS feed.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "project_empty"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "output": "./output_schema.json"
+}
