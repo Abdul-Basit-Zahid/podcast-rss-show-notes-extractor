@@ -1,24 +1,17 @@
-# Publishing Checklist: podcast-rss-show-notes-extractor
+# podcast-rss-show-notes-extractor: not published yet
 
-## 1. Actor Metadata
-- **Name:** `podcast-rss-show-notes-extractor`
-- **Title:** `Podcast RSS Show Notes & Links Extractor`
-- **Description:** `Extracts episode titles, publication dates, MP3 audio links, duration, sponsor links, and show notes from podcast RSS feeds.`
-- **Version:** `0.1.0`
-- **Category:** Media & Podcasting / Audio Intelligence / Content Extraction
+## Tested (30 Nov 2026)
 
-## 2. Tested Performance
-- Unit Tests: 4/4 passed via `node --test "test/*.test.js"`.
-- Live and XML parsing tested against RSS feeds with enclosure links and sponsor URL detection.
+- Offline tests, plus live runs on this PC and private runs on Apify with example inputs. These show the code ran, not that every result is right.
 
-## 3. PPE Pricing Setup
-- **Primary Event:** `podcast-episode`
-  - Title: `Podcast Episode`
-  - Price: `$0.002`
-  - Description: `Charged for each podcast episode extracted with MP3 link, show notes, and sponsor links.`
-- **Start Event:** `apify-actor-start`
-  - Title: `Actor Start`
-  - Price: `$0.00005`
-  - Description: `Charged once per run start.`
-- **Minimum Run Limit:** `$0.01`
-- Remove default `apify-default-dataset-item` result charge.
+## Proposed price, not saved on Apify
+
+- Event `podcast-episode`: $0.002 per episode (from the earlier draft; competitors and running costs not rechecked).
+- Remove the automatic `apify-default-dataset-item` charge.
+
+## Before publishing
+
+- Recheck the source's current terms, and get the owner's yes.
+- Test large inputs and compare results with the source.
+- Test billing, spending limit and restart on Apify with the price saved.
+- Icon, categories, memory limits and the apify-publish checklist.

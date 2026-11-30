@@ -1,4 +1,4 @@
-import { describe, it } from 'node:test';
+import { describe, it, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanShowNotes, extractSponsorLinks, parsePodcastRssXml, fetchPodcastEpisodes } from '../src/podcast.js';
 
@@ -60,4 +60,23 @@ describe('Podcast RSS Show Notes Extractor Tests', () => {
     assert.ok(res.episodes[0].episodeTitle);
     assert.ok(res.episodes[0].audioUrl);
   });
+});
+
+test('refuses private network addresses', async () => {
+  for (const url of ['http://127.0.0.1:9/x', 'http://[::ffff:127.0.0.1]/x', 'http://localtest.me/x']) {
+    const res = await fetchPodcastEpisodes(url);
+    assert.equal(res.success, false, url);
+    assert.match(res.error, /private network/, url);
+    assert.equal((res.episodes || []).length, 0);
+  }
+});
+
+test('web codes in titles, notes and audio links are decoded', () => {
+  const xml = '<rss><channel><title>A &amp; B</title><item><title>Rock &amp; roll &#8217;n&#x2019;</title>'
+    + '<enclosure url="https://x.test/a.mp3?a=1&amp;b=2"/><description>&lt;p&gt;Tom&amp;amp;Jerry said &amp;ldquo;hi&amp;rdquo;&lt;/p&gt;</description></item></channel></rss>';
+  const { podcastTitle, episodes } = parsePodcastRssXml(xml, 'f');
+  assert.equal(podcastTitle, 'A & B');
+  assert.equal(episodes[0].episodeTitle, 'Rock & roll \u2019n\u2019');
+  assert.equal(episodes[0].audioUrl, 'https://x.test/a.mp3?a=1&b=2');
+  assert.equal(episodes[0].showNotes, 'Tom&Jerry said \u201chi\u201d');
 });

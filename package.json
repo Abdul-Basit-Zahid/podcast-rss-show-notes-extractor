@@ -1,7 +1,7 @@
 {
   "name": "podcast-rss-show-notes-extractor",
   "version": "0.1.0",
-  "description": "Extracts podcast episode show notes, audio MP3 links, sponsor links, and guest names from any RSS feed.",
+  "description": "Reads episodes from a public podcast RSS feed.",
   "type": "module",
   "main": "src/main.js",
   "engines": {
