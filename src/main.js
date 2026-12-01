@@ -3,9 +3,12 @@
  * Apify Actor Main Entrypoint
  */
 import { Actor } from 'apify';
+import { savedKeys, saveRows } from './billing.js';
 import { fetchPodcastEpisodes } from './podcast.js';
 
 await Actor.init();
+
+const episodeKey = (episode) => JSON.stringify([episode.feedUrl, episode.audioUrl, episode.episodeTitle, episode.publishedAt]);
 
 try {
   const input = (await Actor.getInput()) || {};
@@ -31,6 +34,9 @@ try {
   const processedFeeds = new Set((await kvStore.getValue(stateKey)) || []);
 
   let totalEpisodesPushed = 0;
+  const saved = await savedKeys(episodeKey);
+  if (saved.size) console.log(`Resuming: ${saved.size} episode(s) are already saved and will not be charged again.`);
+  let stoppedByLimit = false;
 
   const failures = [];
 
@@ -55,26 +61,17 @@ try {
     if (result.success && result.episodes.length > 0) {
       console.log(`✓ Retrieved ${result.episodes.length} episodes from "${result.podcastTitle}".`);
 
-      for (const episode of result.episodes) {
-        // Spending limit guard
-        try {
-          const chargingManager = Actor.getChargingManager();
-          if (chargingManager && typeof chargingManager.calculateMaxEventChargeCountWithinLimit === 'function') {
-            const canCharge = chargingManager.calculateMaxEventChargeCountWithinLimit('podcast-episode');
-            if (canCharge < 1) {
-              console.warn('Reached maximum spending limit. Stopping further processing.');
-              break;
-            }
-          }
-        } catch {
-          // Local runs
-        }
-
-        await Actor.pushData(episode, 'podcast-episode');
-        totalEpisodesPushed++;
-      }
+      const outcome = await saveRows(result.episodes, { event: 'podcast-episode', keyOf: episodeKey, saved });
+      totalEpisodesPushed += outcome.added;
+      stoppedByLimit = outcome.stopped;
     } else {
       console.log(`No episodes found for feed "${feed}".`);
+    }
+
+    if (stoppedByLimit) {
+      // Not marked as done, so a resurrected run with a higher limit finishes it.
+      console.warn('Reached your maximum cost. Stopping here.');
+      break;
     }
 
     processedFeeds.add(feed);
@@ -82,7 +79,7 @@ try {
   }
 
   // Nothing real was retrieved: end as failed so nobody mistakes it for success.
-  if (totalEpisodesPushed === 0 && failures.length > 0) {
+  if (saved.size === 0 && !stoppedByLimit && failures.length > 0) {
     await Actor.fail(`Nothing could be extracted. ${failures[0]}`);
   }
 
