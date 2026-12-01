@@ -122,6 +122,9 @@ export function parsePodcastRssXml(xml, feedUrl) {
  */
 export async function fetchPodcastEpisodes(feedUrl, options = {}) {
   const { maxEpisodes = 30 } = options;
+  // An address typed without "https://" is still an address.
+  const typed = String(feedUrl).trim();
+  feedUrl = /^[a-z][a-z0-9+.-]*:\/\//i.test(typed) ? typed : `https://${typed}`;
 
   let problem = 'no <item> entries were found';
   try {

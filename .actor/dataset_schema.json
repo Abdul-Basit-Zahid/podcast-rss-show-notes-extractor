@@ -1,0 +1,49 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Episodes",
+            "transformation": {
+                "fields": [
+                    "podcastTitle",
+                    "episodeTitle",
+                    "publishedAt",
+                    "duration",
+                    "audioUrl",
+                    "showNotes",
+                    "feedUrl"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "podcastTitle": {
+                        "label": "Podcast"
+                    },
+                    "episodeTitle": {
+                        "label": "Episode"
+                    },
+                    "publishedAt": {
+                        "label": "Published",
+                        "format": "date"
+                    },
+                    "duration": {
+                        "label": "Duration (as the feed writes it)"
+                    },
+                    "audioUrl": {
+                        "label": "Audio file",
+                        "format": "link"
+                    },
+                    "showNotes": {
+                        "label": "Show notes"
+                    },
+                    "feedUrl": {
+                        "label": "Feed",
+                        "format": "link"
+                    }
+                }
+            }
+        }
+    }
+}

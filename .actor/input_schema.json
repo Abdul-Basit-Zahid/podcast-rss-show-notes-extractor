@@ -6,8 +6,8 @@
         "feedUrls": {
             "title": "Podcast RSS Feed URLs",
             "type": "array",
-            "description": "Public podcast RSS XML feed URLs (e.g. 'https://feeds.simplecast.com/54nAGcIl' for The Daily, or any podcast XML feed).",
-            "editor": "json",
+            "description": "RSS feed addresses, one per line",
+            "editor": "stringList",
             "default": [
                 "https://feeds.simplecast.com/54nAGcIl"
             ],
@@ -18,7 +18,7 @@
         "maxEpisodesPerFeed": {
             "title": "Max Episodes Per Feed",
             "type": "integer",
-            "description": "Maximum number of recent episodes to extract per podcast feed.",
+            "description": "Most episodes per feed, taken in feed order",
             "editor": "number",
             "default": 30,
             "minimum": 1,
